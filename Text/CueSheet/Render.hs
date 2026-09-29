@@ -43,7 +43,7 @@ renderCueSheet ::
   CueSheet ->
   -- | The result
   BL.ByteString
-renderCueSheet csrf CueSheet {..} =
+renderCueSheet csrf CueSheet{..} =
   BB.toLazyByteString . execWriter . flip evalStateT (max cueFirstTrackNumber 1) $ do
     let eol = tell (if csrf then "\r\n" else "\n")
         tellText x =
@@ -72,13 +72,13 @@ renderCueSheet csrf CueSheet {..} =
       tell "SONGWRITER "
       tellText (unCueText x)
       eol
-    forM_ cueFiles $ \CueFile {..} -> do
+    forM_ cueFiles $ \CueFile{..} -> do
       tell "FILE "
       tellText (T.pack cueFileName)
       tell " "
       tellText (renderFileType cueFileType)
       eol
-      forM_ cueFileTracks $ \CueTrack {..} -> do
+      forM_ cueFileTracks $ \CueTrack{..} -> do
         currentTrack <- get
         modify succ
         tell "  TRACK "

@@ -194,7 +194,7 @@ pCatalog = do
   modify $ \x ->
     x
       { contextCueSheet =
-          (contextCueSheet x) {cueCatalog = Just mcn}
+          (contextCueSheet x){cueCatalog = Just mcn}
       }
 
 pCdTextFile :: Parser ()
@@ -221,7 +221,7 @@ pPerformer = do
   modify $ \x ->
     x
       { contextCueSheet =
-          (contextCueSheet x) {cuePerformer = Just performer}
+          (contextCueSheet x){cuePerformer = Just performer}
       }
 
 pTitle :: Parser ()
@@ -236,7 +236,7 @@ pTitle = do
   modify $ \x ->
     x
       { contextCueSheet =
-          (contextCueSheet x) {cueTitle = Just title}
+          (contextCueSheet x){cueTitle = Just title}
       }
 
 pSongwriter :: Parser ()
@@ -251,7 +251,7 @@ pSongwriter = do
   modify $ \x ->
     x
       { contextCueSheet =
-          (contextCueSheet x) {cueSongwriter = Just songwriter}
+          (contextCueSheet x){cueSongwriter = Just songwriter}
       }
 
 pRem :: Parser ()
@@ -309,7 +309,7 @@ pTrack = do
             CueTrackCdi2352 <$ symbol "CDI/2352"
           ]
   trackType <- pTrackType <* eol <* scn
-  let newTrack = dummyTrack {cueTrackType = trackType}
+  let newTrack = dummyTrack{cueTrackType = trackType}
   modify $ \x ->
     x
       { contextTracks = newTrack : contextTracks x,
@@ -317,7 +317,7 @@ pTrack = do
         contextCueSheet =
           let old = contextCueSheet x
            in if firstTrack
-                then old {cueFirstTrackNumber = n}
+                then old{cueFirstTrackNumber = n}
                 else old
       }
   inTrack n $ do
@@ -326,7 +326,7 @@ pTrack = do
     modify $ \x ->
       x
         { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-            t {cueTrackPregapIndex = index0}
+            t{cueTrackPregapIndex = index0}
         }
     modify $ \x ->
       x
@@ -345,7 +345,7 @@ pTrack = do
     modify $ \x ->
       x
         { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-            t {cueTrackIndices = (NE.fromList . reverse . contextIndices) x}
+            t{cueTrackIndices = (NE.fromList . reverse . contextIndices) x}
         }
     void (optional pPostgap)
 
@@ -383,10 +383,10 @@ pFlag = do
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
           case flag of
-            DCP -> t {cueTrackDigitalCopyPermitted = True}
-            FourCH -> t {cueTrackFourChannelAudio = True}
-            PRE -> t {cueTrackPreemphasisEnabled = True}
-            SCMS -> t {cueTrackSerialCopyManagement = True}
+            DCP -> t{cueTrackDigitalCopyPermitted = True}
+            FourCH -> t{cueTrackFourChannelAudio = True}
+            PRE -> t{cueTrackPreemphasisEnabled = True}
+            SCMS -> t{cueTrackSerialCopyManagement = True}
       }
 
 pIsrc :: Parser ()
@@ -401,7 +401,7 @@ pIsrc = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackIsrc = Just isrc}
+          t{cueTrackIsrc = Just isrc}
       }
 
 pTrackPerformer :: Parser ()
@@ -416,7 +416,7 @@ pTrackPerformer = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackPerformer = Just performer}
+          t{cueTrackPerformer = Just performer}
       }
 
 pTrackTitle :: Parser ()
@@ -431,7 +431,7 @@ pTrackTitle = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackTitle = Just title}
+          t{cueTrackTitle = Just title}
       }
 
 pTrackSongwriter :: Parser ()
@@ -446,7 +446,7 @@ pTrackSongwriter = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackSongwriter = Just songwriter}
+          t{cueTrackSongwriter = Just songwriter}
       }
 
 pPregap :: Parser ()
@@ -457,7 +457,7 @@ pPregap = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackPregap = Just time}
+          t{cueTrackPregap = Just time}
       }
 
 pPostgap :: Parser ()
@@ -468,7 +468,7 @@ pPostgap = do
   modify $ \x ->
     x
       { contextTracks = changingFirstOf (contextTracks x) $ \t ->
-          t {cueTrackPostgap = Just time}
+          t{cueTrackPostgap = Just time}
       }
 
 pIndex :: Natural -> Parser CueTime
@@ -588,7 +588,7 @@ sc = L.space (void $ takeWhile1P Nothing f) empty empty
 
 -- | Determine by 'CueTrack' if we have already parsed the FLAGS command.
 seenFlags :: CueTrack -> Bool
-seenFlags CueTrack {..} =
+seenFlags CueTrack{..} =
   or
     [ cueTrackDigitalCopyPermitted,
       cueTrackFourChannelAudio,
