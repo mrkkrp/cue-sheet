@@ -31,8 +31,9 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as T
 import Numeric.Natural
-import Text.CueSheet.Types
 import Text.Printf (printf)
+
+import Text.CueSheet.Types
 
 -- | Render a CUE sheet as a lazy 'BL.ByteString'. All 'Text' values in the
 -- 'CueSheet' will be UTF-8 encoded.

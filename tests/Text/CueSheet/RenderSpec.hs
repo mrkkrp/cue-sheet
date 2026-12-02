@@ -8,6 +8,7 @@ import Data.List.NonEmpty (NonEmpty (..))
 import Data.List.NonEmpty qualified as NE
 import Test.Hspec
 import Test.QuickCheck
+
 import Text.CueSheet.Parser
 import Text.CueSheet.Render
 import Text.CueSheet.Types
@@ -36,7 +37,7 @@ spec =
           `shouldBe` Right cueSheet
 
 -- | A manually constructed testing CUE sheet.
-testCueSheet :: (MonadThrow m) => m CueSheet
+testCueSheet :: MonadThrow m => m CueSheet
 testCueSheet = do
   mcn <- mkMcn "1112223334445"
   performer <- mkCueText "The Famous Foobar"
