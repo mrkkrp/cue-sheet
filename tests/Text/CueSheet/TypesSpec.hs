@@ -5,6 +5,7 @@ module Text.CueSheet.TypesSpec (spec) where
 import Data.Text qualified as T
 import Test.Hspec
 import Test.QuickCheck
+
 import Text.CueSheet.Types
 
 spec :: Spec

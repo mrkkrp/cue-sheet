@@ -38,10 +38,11 @@ import Data.Text.Encoding qualified as T
 import Data.Word (Word8)
 import GHC.Generics
 import Numeric.Natural
-import Text.CueSheet.Types
 import Text.Megaparsec
 import Text.Megaparsec.Byte
 import Text.Megaparsec.Byte.Lexer qualified as L
+
+import Text.CueSheet.Types
 
 ----------------------------------------------------------------------------
 -- Types
