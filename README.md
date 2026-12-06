@@ -1,10 +1,9 @@
 # CUE sheet
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/cue-sheet.svg?style=flat)](https://hackage.haskell.org/package/cue-sheet)
-[![Stackage Nightly](http://stackage.org/package/cue-sheet/badge/nightly)](http://stackage.org/nightly/package/cue-sheet)
-[![Stackage LTS](http://stackage.org/package/cue-sheet/badge/lts)](http://stackage.org/lts/package/cue-sheet)
-[![CI](https://github.com/mrkkrp/cue-sheet/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/cue-sheet/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/cue-sheet/badge/nightly)](https://www.stackage.org/nightly/package/cue-sheet)
+[![Stackage LTS](https://www.stackage.org/package/cue-sheet/badge/lts)](https://www.stackage.org/lts/package/cue-sheet)
 
 The library provides support for construction, rendering, and parsing of CUE
 sheets.
