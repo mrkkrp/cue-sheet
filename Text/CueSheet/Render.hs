@@ -45,93 +45,95 @@ renderCueSheet ::
   -- | The result
   BL.ByteString
 renderCueSheet csrf CueSheet{..} =
-  BB.toLazyByteString . execWriter . flip evalStateT (max cueFirstTrackNumber 1) $ do
-    let eol = tell (if csrf then "\r\n" else "\n")
-        tellText x =
-          let raw = T.encodeUtf8 x
-           in tell . BB.byteString $
-                if B.any (isSpace . chr . fromIntegral) raw || B.null raw
-                  then "\"" <> raw <> "\""
-                  else raw
-    forM_ cueCatalog $ \x -> do
-      tell "CATALOG "
-      tellText (unMcn x)
-      eol
-    forM_ cueCdTextFile $ \x -> do
-      tell "CDTEXTFILE "
-      tellText (T.pack x)
-      eol
-    forM_ cuePerformer $ \x -> do
-      tell "PERFORMER "
-      tellText (unCueText x)
-      eol
-    forM_ cueTitle $ \x -> do
-      tell "TITLE "
-      tellText (unCueText x)
-      eol
-    forM_ cueSongwriter $ \x -> do
-      tell "SONGWRITER "
-      tellText (unCueText x)
-      eol
-    forM_ cueFiles $ \CueFile{..} -> do
-      tell "FILE "
-      tellText (T.pack cueFileName)
-      tell " "
-      tellText (renderFileType cueFileType)
-      eol
-      forM_ cueFileTracks $ \CueTrack{..} -> do
-        currentTrack <- get
-        modify succ
-        tell "  TRACK "
-        tellText (formatNat currentTrack)
-        tell " "
-        tellText (renderTrackType cueTrackType)
+  BB.toLazyByteString . execWriter . flip evalStateT (max cueFirstTrackNumber 1)
+    $ do
+      let eol = tell (if csrf then "\r\n" else "\n")
+          tellText x =
+            let raw = T.encodeUtf8 x
+             in tell . BB.byteString $
+                  if B.any (isSpace . chr . fromIntegral) raw || B.null raw
+                    then "\"" <> raw <> "\""
+                    else raw
+      forM_ cueCatalog $ \x -> do
+        tell "CATALOG "
+        tellText (unMcn x)
         eol
-        let flags =
-              catMaybes
-                [ if cueTrackDigitalCopyPermitted then Just "DCP" else Nothing,
-                  if cueTrackFourChannelAudio then Just "4CH" else Nothing,
-                  if cueTrackPreemphasisEnabled then Just "PRE" else Nothing,
-                  if cueTrackSerialCopyManagement then Just "SCMS" else Nothing
-                ]
-        unless (null flags) $ do
-          tell "    FLAGS "
-          (tell . BB.byteString) (B.intercalate " " flags)
-          eol
-        forM_ cueTrackIsrc $ \x -> do
-          tell "    ISRC "
-          tellText (unIsrc x)
-          eol
-        forM_ cueTrackTitle $ \x -> do
-          tell "    TITLE "
-          tellText (unCueText x)
-          eol
-        forM_ cueTrackPerformer $ \x -> do
-          tell "    PERFORMER "
-          tellText (unCueText x)
-          eol
-        forM_ cueTrackSongwriter $ \x -> do
-          tell "    SONGWRITER "
-          tellText (unCueText x)
-          eol
-        forM_ cueTrackPregap $ \x -> do
-          tell "    PREGAP "
-          tellText (showMmSsFf x)
-          eol
-        forM_ cueTrackPregapIndex $ \x -> do
-          tell "    INDEX 00 "
-          tellText (showMmSsFf x)
-          eol
-        forM_ (NE.zip (NE.fromList [1 ..]) cueTrackIndices) $ \(n, index) -> do
-          tell "    INDEX "
-          tellText (formatNat n)
+      forM_ cueCdTextFile $ \x -> do
+        tell "CDTEXTFILE "
+        tellText (T.pack x)
+        eol
+      forM_ cuePerformer $ \x -> do
+        tell "PERFORMER "
+        tellText (unCueText x)
+        eol
+      forM_ cueTitle $ \x -> do
+        tell "TITLE "
+        tellText (unCueText x)
+        eol
+      forM_ cueSongwriter $ \x -> do
+        tell "SONGWRITER "
+        tellText (unCueText x)
+        eol
+      forM_ cueFiles $ \CueFile{..} -> do
+        tell "FILE "
+        tellText (T.pack cueFileName)
+        tell " "
+        tellText (renderFileType cueFileType)
+        eol
+        forM_ cueFileTracks $ \CueTrack{..} -> do
+          currentTrack <- get
+          modify succ
+          tell "  TRACK "
+          tellText (formatNat currentTrack)
           tell " "
-          tellText (showMmSsFf index)
+          tellText (renderTrackType cueTrackType)
           eol
-        forM_ cueTrackPostgap $ \x -> do
-          tell "    POSTGAP "
-          tellText (showMmSsFf x)
-          eol
+          let flags =
+                catMaybes
+                  [ if cueTrackDigitalCopyPermitted then Just "DCP" else Nothing,
+                    if cueTrackFourChannelAudio then Just "4CH" else Nothing,
+                    if cueTrackPreemphasisEnabled then Just "PRE" else Nothing,
+                    if cueTrackSerialCopyManagement then Just "SCMS" else Nothing
+                  ]
+          unless (null flags) $ do
+            tell "    FLAGS "
+            (tell . BB.byteString) (B.intercalate " " flags)
+            eol
+          forM_ cueTrackIsrc $ \x -> do
+            tell "    ISRC "
+            tellText (unIsrc x)
+            eol
+          forM_ cueTrackTitle $ \x -> do
+            tell "    TITLE "
+            tellText (unCueText x)
+            eol
+          forM_ cueTrackPerformer $ \x -> do
+            tell "    PERFORMER "
+            tellText (unCueText x)
+            eol
+          forM_ cueTrackSongwriter $ \x -> do
+            tell "    SONGWRITER "
+            tellText (unCueText x)
+            eol
+          forM_ cueTrackPregap $ \x -> do
+            tell "    PREGAP "
+            tellText (showMmSsFf x)
+            eol
+          forM_ cueTrackPregapIndex $ \x -> do
+            tell "    INDEX 00 "
+            tellText (showMmSsFf x)
+            eol
+          forM_ (NE.zip (NE.fromList [1 ..]) cueTrackIndices)
+            $ \(n, index) -> do
+              tell "    INDEX "
+              tellText (formatNat n)
+              tell " "
+              tellText (showMmSsFf index)
+              eol
+          forM_ cueTrackPostgap $ \x -> do
+            tell "    POSTGAP "
+            tellText (showMmSsFf x)
+            eol
 
 ----------------------------------------------------------------------------
 -- Helpers
