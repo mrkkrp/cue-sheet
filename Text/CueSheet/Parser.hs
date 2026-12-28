@@ -1,3 +1,5 @@
+{-# LANGUAGE CPP #-}
+{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE LambdaCase #-}
@@ -61,8 +63,15 @@ instance ShowErrorComponent Eec where
 -- | The enumeration of all failures that may happen during running of
 -- 'parseCueSheet'.
 data CueParserFailure
+#if MIN_VERSION_megaparsec(10,0,0)
+  = -- | A wrapper for a trivial error
+    CueParserTrivialError
+      (Maybe (ErrorItem 'Unexpected Word8))
+      (Set (ErrorItem 'Expected Word8))
+#else
   = -- | A wrapper for a trivial error
     CueParserTrivialError (Maybe (ErrorItem Word8)) (Set (ErrorItem Word8))
+#endif
   | -- | We ran into an invalid media catalog number
     CueParserInvalidCatalog Text
   | -- | We ran into an invalid text literal
