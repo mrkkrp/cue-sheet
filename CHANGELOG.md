@@ -1,3 +1,10 @@
+## Unreleased
+
+* Works with Megaparsec 10. With it, `CueParserTrivialError` holds an
+  `ErrorItem 'Unexpected Word8` and a set of `ErrorItem 'Expected Word8`,
+  since Megaparsec 10 indexes `ErrorItem` by its polarity. [PR
+  56](https://github.com/mrkkrp/cue-sheet/pull/56).
+
 ## Cue sheet 2.0.2
 
 * Builds with `mtl-2.3`.
