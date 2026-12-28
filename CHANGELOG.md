@@ -1,4 +1,4 @@
-## Unreleased
+## Cue sheet 2.1.0
 
 * Works with Megaparsec 10. With it, `CueParserTrivialError` holds an
   `ErrorItem 'Unexpected Word8` and a set of `ErrorItem 'Expected Word8`,
